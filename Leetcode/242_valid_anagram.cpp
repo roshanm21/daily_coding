@@ -6,7 +6,7 @@ using namespace std;
 
 class Solution {
 public:
-    bool isAnagram(string s, string t) {
+    bool isAnagram_usingmethod(string s, string t) {
         sort(s.begin(),s.end());
         sort(t.begin(),t.end());
     if(s==t){
@@ -14,6 +14,31 @@ public:
         }else{
             return false;
         }
+
+    }
+
+    bool isAnagram(string s, string t) {
+        vector<bool> s1 = {};
+        if(s.length()!=t.length()){
+            return false;
+        }
+        for(int i=0;i<s.length();i++){
+            s1.push_back(true);
+        }
+        for(int i=0;i<t.length();i++){
+            for(int j=0;j<s.length();j++){
+                if(t[i]==s[j]){
+                    s1[j]=false;
+                    break;
+                }
+            }
+        }
+        for(int i=0;i<s1.size();i++){
+            if(s1[i]==true){
+                return false;
+            }
+        }
+        return true;    
 
     }
 };
