@@ -14,17 +14,15 @@ int BinarySearch(vector<int> arr ,int target){
     // which gives us the middle element with lower middle when even and perfect middle when odd
 
     while(l<=h){ //looping through the array
-
+        m = l + (h-l)/2; //reset mid
         if(arr[m]==target){ //Checking if middle element is the target
             return m;
 
         }else if(arr[m]<target){ //if its smaller then target is after it 
-            l = m + 1; // so we set lower as mid number (+1 as mid itself isnt the target)
-            m = l + (h-l)/2; //reset mid
+            l = m + 1; // so we set lower as mid number (+1 as mid itself isnt the target)       
 
         }else if(arr[m]>target){ //if its greater then target is before it
             h = m - 1 ; //so we set higher as mid number (-1 as mid itself isnt the target)
-            m = l + (h-l)/2; //reset mid
 
         }
     }
